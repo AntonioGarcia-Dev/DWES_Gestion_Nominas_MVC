@@ -1,47 +1,57 @@
 package com.gestionnominas.service;
 
-import com.gestionnominas.dao.EmpleadoDAO;
-import com.gestionnominas.dao.IEmpleadoDAO;
 import com.gestionnominas.model.Empleado;
+import com.gestionnominas.model.Nomina;
+import com.gestionnominas.repository.EmpleadoRepository;
+import com.gestionnominas.repository.NominaRepository;
+import java.util.ArrayList;
 import java.util.List;
+import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.stereotype.Service;
+import org.springframework.transaction.annotation.Transactional;
 
-/**
- * Fachada de negocio (Patrón Façade / Business Delegate) para la gestión de empleados y nóminas.
- * Aplica el Principio de Inversión de Dependencias (DIP) mediante IEmpleadoDAO.
- */
-public class EmpleadoService {
+@Service
+public class EmpleadoService implements IEmpleadoService {
 
-    private final IEmpleadoDAO empleadoDAO;
+    @Autowired
+    private EmpleadoRepository empleadoRepository;
 
-    /**
-     * Constructor por defecto que inicializa la implementación DAO.
-     */
-    public EmpleadoService() {
-        this.empleadoDAO = new EmpleadoDAO();
-    }
+    @Autowired
+    private NominaRepository nominaRepository;
 
-    /**
-     * Constructor para inyección de dependencias (DIP).
-     *
-     * @param empleadoDAO Implementación de la interfaz IEmpleadoDAO.
-     */
-    public EmpleadoService(IEmpleadoDAO empleadoDAO) {
-        this.empleadoDAO = empleadoDAO;
-    }
-
+    @Override
     public List<Empleado> obtenerTodos() {
-        return empleadoDAO.obtenerTodos();
+        List<Empleado> lista = new ArrayList<>();
+        empleadoRepository.findAll().forEach(lista::add);
+        return lista;
     }
 
+    @Override
     public Empleado obtenerPorDni(String dni) {
-        return empleadoDAO.obtenerPorDni(dni);
+        return empleadoRepository.findById(dni).orElse(null);
     }
 
+    @Override
+    @Transactional
     public boolean actualizarEmpleado(Empleado emp) {
-        return empleadoDAO.actualizarEmpleado(emp);
+        if (emp == null || !empleadoRepository.existsById(emp.getDni())) {
+            return false;
+        }
+        empleadoRepository.save(emp);
+
+        int nuevoSueldo = Nomina.sueldo(emp);
+        Nomina nomina = nominaRepository.findById(emp.getDni())
+                .orElse(new Nomina(emp.getDni(), nuevoSueldo));
+        nomina.setSueldo(nuevoSueldo);
+        nominaRepository.save(nomina);
+
+        return true;
     }
 
+    @Override
     public int obtenerSalario(String dni) {
-        return empleadoDAO.obtenerSalario(dni);
+        return nominaRepository.findById(dni)
+                .map(Nomina::getSueldo)
+                .orElse(-1);
     }
 }

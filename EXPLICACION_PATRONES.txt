@@ -1,0 +1,21 @@
+Memoria de refactorización a Spring MVC (Unidad 4)
+
+Para esta entrega se ha evolucionado y refactorizado la aplicación GestionNominasWeb de la Unidad 3 aplicando el patrón MVC mediante Spring Framework (Spring MVC 5.3) y Spring Data JPA, eliminando los servlets, acciones manuales y conexiones JDBC explícitas:
+
+1. Controlador Frontal (DispatcherServlet) y Configuración Java
+   - Sustituye al antiguo EmpleadoServlet, AyudaSolicitud y FactoriaAcciones
+   - NominasWebApplicationInitializer registra DispatcherServlet y el filtro UTF-8 sin necesidad de web.xml.
+   - NominasWebConfig configura InternalResourceViewResolver apuntando a /WEB-INF/views/ y habilita el acceso a recursos estáticos (/css/**).
+
+2. Controlador Spring MVC y Validación
+   - EmpleadoController (@Controller) centraliza las rutas de la aplicación (@GetMapping / @PostMapping), el patrón Post-Redirect-Get tras modificar un empleado y el manejo centralizado de excepciones (@ExceptionHandler).
+   - EmpleadoForm encapsula los datos del formulario de edición con anotaciones de validación (@NotNull, @Min, @Max).
+
+3. Capa de Servicio y Transaccionalidad
+   - IEmpleadoService y EmpleadoService (@Service) desacoplan la capa web de la persistencia.
+   - El método actualizarEmpleado utiliza @Transactional para actualizar de forma atómica tanto la tabla empleados como el sueldo recalculado en nominas.
+
+4. Capa de Persistencia (Spring Data JPA / Hibernate)
+   - Sustituye a Conexion (Singleton JDBC) y EmpleadoDAO
+   - NominasBusinessConfig configura el DataSource externo desde application.properties, EntityManagerFactory y JpaTransactionManager.
+   - Persona (@MappedSuperclass), Empleado (@Entity) y Nomina (@Entity) mapean las tablas de MariaDB, gestionadas mediante EmpleadoRepository y NominaRepository (CrudRepository).

@@ -1,11 +1,11 @@
 <%@ page contentType="text/html;charset=UTF-8" language="java" %>
-<%@ taglib uri="http://java.sun.com/jsp/jstl/core" prefix="c" %>
+<%@ taglib prefix="c" uri="http://java.sun.com/jsp/jstl/core" %>
 <!DOCTYPE html>
 <html lang="es">
 <head>
     <meta charset="UTF-8">
     <title>Listado de Empleados</title>
-    <link rel="stylesheet" type="text/css" href="${pageContext.request.contextPath}/css/estilos.css">
+    <link rel="stylesheet" type="text/css" href="<c:url value='/css/estilos.css'/>">
 </head>
 <body>
     <div class="container">
@@ -21,20 +21,19 @@
                 </tr>
             </thead>
             <tbody>
-                <!-- Recorremos la lista de empleados enviada por el Servlet -->
                 <c:forEach var="emp" items="${empleados}">
                     <tr>
-                        <td>${emp.dni}</td>
-                        <td>${emp.nombre}</td>
-                        <td>${emp.sexo}</td>
-                        <td>${emp.categoria}</td>
-                        <td>${emp.anyos}</td>
+                        <td><c:out value="${emp.dni}"/></td>
+                        <td><c:out value="${emp.nombre}"/></td>
+                        <td><c:out value="${emp.sexo}"/></td>
+                        <td><c:out value="${emp.categoria}"/></td>
+                        <td><c:out value="${emp.anyos}"/></td>
                     </tr>
                 </c:forEach>
             </tbody>
         </table>
         <div style="text-align: center;">
-            <a href="${pageContext.request.contextPath}/index.jsp" class="btn btn-volver">Volver al Menú Principal</a>
+            <a href="<c:url value='/inicio'/>" class="btn btn-volver">Volver al Menú Principal</a>
         </div>
     </div>
 </body>

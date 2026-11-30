@@ -1,9 +1,24 @@
 package com.gestionnominas.model;
 
+import javax.persistence.Column;
+import javax.persistence.Id;
+import javax.persistence.MappedSuperclass;
+
+@MappedSuperclass
 public class Persona {
+
+    @Column(name = "nombre", nullable = false, length = 50)
     public String nombre;
+
+    @Id
+    @Column(name = "dni", nullable = false, length = 9)
     public String dni;
+
+    @Column(name = "sexo", nullable = false, length = 1)
     public char sexo;
+
+    public Persona() {
+    }
 
     public Persona(String nombre, String dni, char sexo) {
         this.nombre = nombre;
@@ -16,14 +31,29 @@ public class Persona {
         this.sexo = sexo;
     }
 
+    public String getNombre() {
+        return nombre;
+    }
+
+    public void setNombre(String nombre) {
+        this.nombre = nombre;
+    }
+
+    public String getDni() {
+        return dni;
+    }
+
     public void setDni(String dni) {
         this.dni = dni;
     }
 
-    // --- GETTERS AÑADIDOS PARA LA VISTA WEB (JSP) ---
-    public String getNombre() { return nombre; }
-    public String getDni() { return dni; }
-    public char getSexo() { return sexo; }
+    public char getSexo() {
+        return sexo;
+    }
+
+    public void setSexo(char sexo) {
+        this.sexo = sexo;
+    }
 
     public void imprime() {
         System.out.println("Nombre: " + this.nombre + " - DNI: " + this.dni);
