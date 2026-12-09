@@ -14,3 +14,6 @@ He cambiado los JSP antiguos por plantillas HTML con Thymeleaf en resources/temp
 He ampliado el servicio para poder dar de alta y borrar empleados usando @Transactional, manteniendo sincronizadas las tablas empleados y nominas.
 Para la API he creado un controlador aparte (EmpleadoRestController) en /api/empleados para no mezclarlo con las rutas de las vistas. Devuelve JSON con los códigos HTTP correspondientes (200, 201, 204, 400, 404 y 409).
 También he añadido un control de errores en JSON (ApiExceptionHandler con @RestControllerAdvice y ApiErrorResponse) aplicado solo a la API REST, y Swagger UI (/swagger-ui.html) para probar que las peticiones funcionan correctamente.
+
+4. Mejoras en la API REST (UD05.2):
+He añadido la capa de DTOs (EmpleadoDTO, NominaDTO y EmpleadoMapper) para no exponer directamente las entidades JPA en los JSON de la API y validar los datos de entrada con @Valid. También he añadido filtrado por categoría con @RequestParam en GET /api/empleados, la cabecera Location en las altas (201 Created), el control de errores de validación en ApiExceptionHandler y la colección de pruebas verificada en Postman.

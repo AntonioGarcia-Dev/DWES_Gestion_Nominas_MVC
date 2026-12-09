@@ -1,0 +1,150 @@
+{
+  "info": {
+    "name": "GestionNominasWeb - API REST (UD05.2)",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "item": [
+    {
+      "name": "1. GET - Listar todos los empleados",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "http://localhost:8080/api/empleados",
+          "protocol": "http",
+          "host": ["localhost"],
+          "port": "8080",
+          "path": ["api", "empleados"]
+        }
+      }
+    },
+    {
+      "name": "2. POST - Crear empleado de prueba (201 + Location)",
+      "request": {
+        "method": "POST",
+        "header": [{ "key": "Content-Type", "value": "application/json" }],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"dni\": \"99999999X\",\n  \"nombre\": \"Prueba Postman\",\n  \"sexo\": \"M\",\n  \"categoria\": 3,\n  \"anyos\": 2\n}",
+          "options": { "raw": { "language": "json" } }
+        },
+        "url": {
+          "raw": "http://localhost:8080/api/empleados",
+          "protocol": "http",
+          "host": ["localhost"],
+          "port": "8080",
+          "path": ["api", "empleados"]
+        }
+      }
+    },
+    {
+      "name": "3. GET - Filtrar empleados por categoria (@RequestParam)",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "http://localhost:8080/api/empleados?categoria=3",
+          "protocol": "http",
+          "host": ["localhost"],
+          "port": "8080",
+          "path": ["api", "empleados"],
+          "query": [{ "key": "categoria", "value": "3" }]
+        }
+      }
+    },
+    {
+      "name": "4. GET - Obtener empleado por DNI (@PathVariable)",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "http://localhost:8080/api/empleados/99999999X",
+          "protocol": "http",
+          "host": ["localhost"],
+          "port": "8080",
+          "path": ["api", "empleados", "99999999X"]
+        }
+      }
+    },
+    {
+      "name": "5. GET - Consultar salario del empleado",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "http://localhost:8080/api/empleados/99999999X/salario",
+          "protocol": "http",
+          "host": ["localhost"],
+          "port": "8080",
+          "path": ["api", "empleados", "99999999X", "salario"]
+        }
+      }
+    },
+    {
+      "name": "6. PUT - Modificar empleado y recalcular nomina",
+      "request": {
+        "method": "PUT",
+        "header": [{ "key": "Content-Type", "value": "application/json" }],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"dni\": \"99999999X\",\n  \"nombre\": \"Prueba Postman Modificado\",\n  \"sexo\": \"M\",\n  \"categoria\": 4,\n  \"anyos\": 3\n}",
+          "options": { "raw": { "language": "json" } }
+        },
+        "url": {
+          "raw": "http://localhost:8080/api/empleados/99999999X",
+          "protocol": "http",
+          "host": ["localhost"],
+          "port": "8080",
+          "path": ["api", "empleados", "99999999X"]
+        }
+      }
+    },
+    {
+      "name": "7. POST - Error de validacion DTO (400 EMP-400)",
+      "request": {
+        "method": "POST",
+        "header": [{ "key": "Content-Type", "value": "application/json" }],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"dni\": \"88888888Y\",\n  \"nombre\": \"\",\n  \"sexo\": \"M\",\n  \"categoria\": 15,\n  \"anyos\": -1\n}",
+          "options": { "raw": { "language": "json" } }
+        },
+        "url": {
+          "raw": "http://localhost:8080/api/empleados",
+          "protocol": "http",
+          "host": ["localhost"],
+          "port": "8080",
+          "path": ["api", "empleados"]
+        }
+      }
+    },
+    {
+      "name": "8. DELETE - Eliminar empleado de prueba (204)",
+      "request": {
+        "method": "DELETE",
+        "header": [],
+        "url": {
+          "raw": "http://localhost:8080/api/empleados/99999999X",
+          "protocol": "http",
+          "host": ["localhost"],
+          "port": "8080",
+          "path": ["api", "empleados", "99999999X"]
+        }
+      }
+    },
+    {
+      "name": "9. GET - Comprobar error 404 tras borrado (EMP-404)",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "http://localhost:8080/api/empleados/99999999X",
+          "protocol": "http",
+          "host": ["localhost"],
+          "port": "8080",
+          "path": ["api", "empleados", "99999999X"]
+        }
+      }
+    }
+  ]
+}

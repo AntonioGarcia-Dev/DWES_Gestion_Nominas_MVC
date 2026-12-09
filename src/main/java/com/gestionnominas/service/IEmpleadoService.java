@@ -17,4 +17,6 @@ public interface IEmpleadoService {
     void eliminarEmpleado(String dni);
 
     int obtenerSalario(String dni);
+
+    List<Empleado> obtenerPorCategoria(int categoria);
 }

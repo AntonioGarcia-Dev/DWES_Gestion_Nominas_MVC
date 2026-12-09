@@ -95,4 +95,9 @@ public class EmpleadoService implements IEmpleadoService {
                 .map(Nomina::getSueldo)
                 .orElse(-1);
     }
+
+    @Override
+    public List<Empleado> obtenerPorCategoria(int categoria) {
+        return empleadoRepository.findByCategoria(categoria);
+    }
 }
