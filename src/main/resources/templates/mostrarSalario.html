@@ -1,0 +1,28 @@
+<!DOCTYPE html>
+<html lang="es" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>Resultado Salario</title>
+    <link rel="stylesheet" th:href="@{/css/estilos.css}">
+</head>
+<body>
+<div class="container">
+    <h2>Resultado de la Consulta</h2>
+
+    <div th:if="${salario != -1}" style="text-align: center; font-size: 1.2em; margin: 30px 0;">
+        <p>El salario del empleado con DNI <strong th:text="${dni}"></strong> es:</p>
+        <p style="font-size: 2em; color: #0056b3; font-weight: bold; margin: 10px 0;" th:text="${salario} + ' €'"></p>
+    </div>
+
+    <div th:unless="${salario != -1}" class="error-msg" style="margin-top: 20px;">
+        No se encontró ningún salario para el DNI: <strong th:text="${dni}"></strong>.<br>
+        Comprueba que el empleado existe en la base de datos.
+    </div>
+
+    <div style="text-align: center; margin-top: 30px;">
+        <a th:href="@{/empleados/salario}" class="btn btn-volver" style="margin-right: 15px;">Nueva Consulta</a>
+        <a th:href="@{/inicio}" class="btn btn-volver">Volver al Menú Principal</a>
+    </div>
+</div>
+</body>
+</html>

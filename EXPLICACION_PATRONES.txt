@@ -1,21 +1,16 @@
-Memoria de refactorización a Spring MVC (Unidad 4)
+Resumen de cambios y decisiones - Unidad 5 (Spring Boot + API REST)
 
-Para esta entrega se ha evolucionado y refactorizado la aplicación GestionNominasWeb de la Unidad 3 aplicando el patrón MVC mediante Spring Framework (Spring MVC 5.3) y Spring Data JPA, eliminando los servlets, acciones manuales y conexiones JDBC explícitas:
+Estado del proyecto:
+La aplicación está terminada y funcionando con MariaDB (gestion_nominas). Funcionan tanto las vistas web como los endpoints de la API REST en JSON, que he probado usando Swagger.
 
-1. Controlador Frontal (DispatcherServlet) y Configuración Java
-   - Sustituye al antiguo EmpleadoServlet, AyudaSolicitud y FactoriaAcciones
-   - NominasWebApplicationInitializer registra DispatcherServlet y el filtro UTF-8 sin necesidad de web.xml.
-   - NominasWebConfig configura InternalResourceViewResolver apuntando a /WEB-INF/views/ y habilita el acceso a recursos estáticos (/css/**).
+Decisiones principales:
+1. Paso a Spring Boot:
+He partido del proyecto de la unidad anterior porque ya tenía las entidades JPA, los repositorios y el servicio funcionando. Al migrar a Spring Boot 4.2.0 he eliminado el paquete config (ya no hace falta configurar Tomcat, DataSource ni DispatcherServlet a mano) y he creado GestionNominasApplication con @SpringBootApplication. También he cambiado los imports de javax a jakarta y configurado la conexión en application.properties.
 
-2. Controlador Spring MVC y Validación
-   - EmpleadoController (@Controller) centraliza las rutas de la aplicación (@GetMapping / @PostMapping), el patrón Post-Redirect-Get tras modificar un empleado y el manejo centralizado de excepciones (@ExceptionHandler).
-   - EmpleadoForm encapsula los datos del formulario de edición con anotaciones de validación (@NotNull, @Min, @Max).
+2. Vistas con Thymeleaf:
+He cambiado los JSP antiguos por plantillas HTML con Thymeleaf en resources/templates y he movido el CSS a resources/static/css. EmpleadoController sigue encargándose de las rutas web del menú, listado, salario y modificación.
 
-3. Capa de Servicio y Transaccionalidad
-   - IEmpleadoService y EmpleadoService (@Service) desacoplan la capa web de la persistencia.
-   - El método actualizarEmpleado utiliza @Transactional para actualizar de forma atómica tanto la tabla empleados como el sueldo recalculado en nominas.
-
-4. Capa de Persistencia (Spring Data JPA / Hibernate)
-   - Sustituye a Conexion (Singleton JDBC) y EmpleadoDAO
-   - NominasBusinessConfig configura el DataSource externo desde application.properties, EntityManagerFactory y JpaTransactionManager.
-   - Persona (@MappedSuperclass), Empleado (@Entity) y Nomina (@Entity) mapean las tablas de MariaDB, gestionadas mediante EmpleadoRepository y NominaRepository (CrudRepository).
+3. Servicios REST en JSON:
+He ampliado el servicio para poder dar de alta y borrar empleados usando @Transactional, manteniendo sincronizadas las tablas empleados y nominas.
+Para la API he creado un controlador aparte (EmpleadoRestController) en /api/empleados para no mezclarlo con las rutas de las vistas. Devuelve JSON con los códigos HTTP correspondientes (200, 201, 204, 400, 404 y 409).
+También he añadido un control de errores en JSON (ApiExceptionHandler con @RestControllerAdvice y ApiErrorResponse) aplicado solo a la API REST, y Swagger UI (/swagger-ui.html) para probar que las peticiones funcionan correctamente.

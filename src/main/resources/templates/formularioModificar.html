@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="es" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>Actualizar Empleado</title>
+    <link rel="stylesheet" th:href="@{/css/estilos.css}">
+    <style>
+        .field-error { color: #dc3545; font-size: 0.9em; font-weight: bold; display: block; margin-top: 5px; }
+    </style>
+</head>
+<body>
+<div class="container">
+    <h2>Actualizar Datos de: <span th:text="${empleadoForm.nombre}"></span></h2>
+    <form th:action="@{/empleados/modificar/actualizar}" th:object="${empleadoForm}" method="post">
+        <input type="hidden" th:field="*{dni}">
+
+        <div class="form-group">
+            <label>DNI (No modificable):</label>
+            <input type="text" th:value="*{dni}" disabled>
+        </div>
+        <div class="form-group">
+            <label>Nombre (No modificable):</label>
+            <input type="text" th:value="*{nombre}" disabled>
+        </div>
+        <div class="form-group">
+            <label>Sexo (No modificable):</label>
+            <input type="text" th:value="*{sexo}" disabled>
+        </div>
+
+        <div class="form-group">
+            <label for="categoria">Categoría (1-10):</label>
+            <input type="number" id="categoria" th:field="*{categoria}">
+            <span class="field-error" th:if="${#fields.hasErrors('categoria')}" th:errors="*{categoria}"></span>
+        </div>
+        <div class="form-group">
+            <label for="anyos">Años Trabajados:</label>
+            <input type="number" id="anyos" th:field="*{anyos}">
+            <span class="field-error" th:if="${#fields.hasErrors('anyos')}" th:errors="*{anyos}"></span>
+        </div>
+
+        <div style="text-align: center; margin-top: 20px;">
+            <button type="submit" class="btn" style="display: inline-block; width: auto; padding: 10px 30px; background-color: #28a745;">Guardar Cambios</button>
+        </div>
+    </form>
+    <div style="text-align: center;">
+        <a th:href="@{/empleados/modificar}" class="btn btn-volver" style="margin-right: 15px;">Buscar Otro</a>
+        <a th:href="@{/inicio}" class="btn btn-volver">Volver al Menú Principal</a>
+    </div>
+</div>
+</body>
+</html>
